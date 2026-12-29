@@ -1,0 +1,28 @@
+<!doctype html><html><meta charset=utf-8><title>video</title><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1920px;height:1080px;overflow:hidden;background:var(--ink);font-family:TXT,system-ui,sans-serif;color:var(--ink)}
+.scene{position:absolute;inset:0;overflow:hidden;background:var(--paper);visibility:hidden}
+.scene.dark,.dk{background:radial-gradient(1300px 900px at 60% 45%,var(--ink3) 0,var(--ink) 58%,var(--ink0) 100%);color:var(--card)}
+.beat{position:absolute;inset:0}
+.a{position:absolute}
+h1,.big{font-family:DSP,TXT,sans-serif;font-weight:var(--dw);text-transform:var(--dcase);letter-spacing:.2px;line-height:1.05}
+.fx{will-change:transform,opacity}
+svg.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;display:block;flex:none}
+.c{display:flex;align-items:center;justify-content:center}
+.sub{font-size:40px;font-weight:520;line-height:1.28}
+.pill{display:inline-flex;align-items:center;gap:16px;border-radius:99px;padding:18px 38px;font-size:44px;font-weight:680;white-space:nowrap;line-height:1.1}
+.pill svg.i{font-size:1.2em}
+.card{background:var(--card);color:var(--ink);border-radius:26px;border:2px solid var(--line)}
+.num{font-family:DSP,TXT;font-weight:var(--dw);font-size:54px;color:var(--mainT);display:flex;align-items:center;gap:18px}
+.stage{border-radius:44px;background:radial-gradient(500px 460px at 50% 42%,var(--ink3),var(--ink));overflow:hidden;color:var(--card)}
+.tick{width:64px;height:64px;border-radius:50%;font-size:40px;flex:none}
+.node{position:absolute;text-align:center}.node .o{border-radius:50%;margin:0 auto}.node .l{font-weight:680;line-height:1.12;margin-top:20px}
+.shot{border-radius:22px;border:3px solid var(--ink);box-shadow:0 40px 110px rgba(0,0,0,.28);object-fit:cover;object-position:top}
+#hud{position:absolute;left:70px;top:52px;display:flex;align-items:center;gap:26px;font-size:32px;font-weight:650;z-index:40}
+#hud img{height:38px;display:block}
+#prog{position:absolute;left:0;right:0;bottom:0;height:12px;display:flex;gap:6px;z-index:40}
+#prog div{height:12px;background:rgba(130,122,108,.35);position:relative;overflow:hidden}#prog i{position:absolute;inset:0;background:var(--main);transform-origin:0 0}
+.wb{position:absolute;top:-200px;height:1500px;width:2750px;transform-origin:0 0;z-index:60;display:none}
+</style><body><div id=root></div><div id=hud></div><div id=prog></div>
+<div class=wb id=w1 style="background:var(--main)"></div><div class=wb id=w2 style="background:var(--wait)"></div><div class=wb id=w3 style="background:var(--ink)"></div>
+<script type=module>import {boot} from './kit.js';boot().catch(e=>{console.log('BOOT '+(e.stack||e));window.failed=String(e.message||e)})</script></body></html>

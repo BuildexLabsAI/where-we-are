@@ -1,0 +1,17 @@
+{"name":"Bread Club","slug":"bread-club-status-video","lang":"en","date":"29 December 2026",
+"logo":{"text":"Bread Club"},
+"colors":{"ink":"#1E1B2E","paper":"#F3ECDF","card":"#FFFBF3","main":"#3D3FA8","done":"#2E7D5B","part":"#E5A93C","gone":"#C24130"},
+"pipe":[{"icon":"shopping-basket","label":"Order"},{"icon":"credit-card","label":"Payment"},{"icon":"clipboard-list","label":"Bake list"},{"icon":"flame","label":"Baking"},{"icon":"bike","label":"Delivery"},{"icon":"repeat","label":"Next order"}],
+"voice":{"id":"TODO"},
+"captions":{},"layoutAccepted":[],
+"page":{"title":"Bread Club: where we are now","h1":"Where Bread Club is now","note":"Bread Club is an invented bakery. The orders and the routes on the screens are samples.",
+"stagesTitle":"The pipeline, stage by stage",
+"stages":[
+{"title":"Order","state":"done","now":"Six rules are written and tested, and ordering works.","todo":"Pausing a week."},
+{"title":"Payment","state":"part","now":"Payment works with test cards.","todo":"Real cards and receipts."},
+{"title":"Bake list","state":"done","now":"The orders become a list of loaves and flour.","todo":"Nothing for the trial street."},
+{"title":"Baking","state":"part","now":"Oven times are tested with twenty loaves.","todo":"A full week of baking."},
+{"title":"Delivery","state":"part","now":"One test week of three was on time.","todo":"Routes that nobody draws by hand."},
+{"title":"Next order","state":"gone","now":"There is no code.","todo":"An order that repeats itself every week."}],
+"asksTitle":"Needed from you",
+"asks":[{"title":"One street","text":"Choose the street for the trial."},{"title":"One price","text":"Set the price of one weekly bag."}]}}

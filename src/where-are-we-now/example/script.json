@@ -1,0 +1,10 @@
+{"scenes":[
+{"id":"01","chapter":"The idea","t":"One loaf on your table, every Friday. Six stages bring it there. This is Bread Club. Let us see where we are now."},
+{"id":"02","chapter":"The pipeline","t":"Here is the whole pipeline. First you pick your breads. Then you pay for the week. The orders become a bake list. The bakery bakes at night. A rider brings the bag to your door. And the next order makes itself. Software does the counting. A person does the baking."},
+{"id":"03","t":"It is built as three jobs. The shop. The bake list. And the deliveries. They are at different points."},
+{"id":"04","chapter":"The shop","t":"The order rules are ready. All six are written and tested. The price list went to the baker, and we wait for the answer. The shop has code. Ordering works, payment works only with test cards, pausing a week is missing, and gift cards are switched off."},
+{"id":"05","t":"The screens exist, and you can click through them. But the orders in them are samples. What is really missing is accounts, receipts and real payments."},
+{"id":"06","chapter":"Deliveries","t":"Deliveries are the weak point. One test week was on time. The other two were not. The routes are still drawn by hand every week. That has to change."},
+{"id":"07","chapter":"The plan","t":"The plan has three phases. First one street, from order to door. Second, the missing parts. Third, a month without help. There are eighteen steps ahead. Twelve of them are building, and six are checks and permissions. There are three releases. First a trial street, then real payments, and last the whole town. A rehearsal comes before the trial."},
+{"id":"08","chapter":"Your part","t":"So where are you now? The rules are done. Two stages are ready, three are half done, and one is missing. The next step is one whole street. Two things are needed from you. One street and one price. That is how it starts."}
+]}

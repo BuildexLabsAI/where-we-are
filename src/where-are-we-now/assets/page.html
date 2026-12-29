@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="{{LANG}}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{TITLE}}</title>
+{{META}}
+{{FONTLINK}}
+<style>
+:root{{{LIGHT}};color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){{{DARK}};color-scheme:dark}}
+:root[data-theme="dark"]{{{DARK}};color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.5 {{FT}},system-ui,sans-serif}
+main{max-width:1080px;margin:0 auto;padding:clamp(20px,4vw,48px) max(16px,env(safe-area-inset-right)) 72px max(16px,env(safe-area-inset-left))}
+h1,h2,.n{font-family:{{FD}},{{FT}},sans-serif;font-weight:{{FW}};text-transform:{{FC}};line-height:1;margin:0;text-wrap:balance}
+h1{font-size:clamp(38px,8vw,76px)}
+h2{font-size:clamp(30px,5vw,44px);margin:64px 0 18px}
+.top{display:flex;align-items:flex-end;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;margin-bottom:22px}
+.date{color:var(--soft);font-variant-numeric:tabular-nums}
+video{display:block;width:100%;aspect-ratio:16/9;background:#111;border-radius:14px}
+.ch{display:grid;grid-template-columns:repeat({{NCH}},1fr);gap:8px;margin-top:12px}
+.ch button{font:600 16px/1.25 {{FT}},system-ui,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:11px 13px;text-align:left;cursor:pointer;min-height:44px}
+.ch button span{display:block;font-weight:400;font-size:14px;color:var(--soft);font-variant-numeric:tabular-nums}
+.ch button:hover{border-color:var(--ink)}
+.ch button[aria-current="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+button:focus-visible,video:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.note{color:var(--soft);font-size:15px;margin:14px 0 0;max-width:65ch}
+ol{list-style:none;margin:0;padding:0}
+.st li{display:grid;grid-template-columns:44px minmax(150px,1fr) 1.35fr 1.35fr;gap:4px 20px;align-items:start;padding:18px 0;border-top:1px solid var(--line)}
+.st li:last-child{border-bottom:1px solid var(--line)}
+.n{font-size:34px;color:var(--accent);line-height:.95}
+.st b{font-size:19px;line-height:1.25;display:block}
+.chip{display:inline-block;margin-top:7px;padding:3px 11px;border-radius:99px;font-size:14px;font-weight:600}
+.chip.done{background:var(--done);color:var(--on-done)}.chip.part{background:var(--part);color:var(--on-part)}.chip.gone{background:var(--gone);color:var(--on-gone)}
+.st small{display:block;font-size:14px;color:var(--soft)}
+.you{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.you li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.you b{display:block;font-size:20px;line-height:1.25;margin:12px 0 4px}
+.you p{margin:0;color:var(--soft)}
+@media (max-width:760px){.ch{grid-template-columns:1fr 1fr}.st li{grid-template-columns:36px 1fr}.st li>div:nth-child(n+3){grid-column:2;margin-top:8px}.you{grid-template-columns:1fr}h2{margin-top:48px}}
+</style></head><body>
+<main>
+<div class="top"><h1>{{H1}}</h1><div class="date">{{DATE}}</div></div>
+<video id="v" controls playsinline preload="metadata" poster="media/poster.jpg"><source src="media/{{SLUG}}.mp4" type="video/mp4"></video>
+<div class="ch" id="ch" role="group" aria-label="{{CHLABEL}}"></div>
+{{NOTE}}
+{{STAGES}}
+{{ASKS}}
+</main>
+<script>
+const v=document.getElementById("v"),box=document.getElementById("ch"),CH={{CHAPTERS}};
+CH.forEach(([n,t])=>{const b=document.createElement("button"),s=document.createElement("span");b.type="button";b.textContent=n;s.textContent=Math.floor(t/60)+":"+String(Math.floor(t%60)).padStart(2,"0");b.append(s);b.onclick=()=>{v.currentTime=t;const p=v.play();if(p)p.catch(()=>{})};box.append(b)});
+const mark=()=>{let k=0;CH.forEach((c,i)=>{if(v.currentTime>=c[1]-.05)k=i});[...box.children].forEach((b,i)=>b.setAttribute("aria-current",i===k))};v.addEventListener("timeupdate",mark);v.addEventListener("seeked",mark);mark();
+const TT={{CAPTIONS}};
+try{const tr=v.addTextTrack("subtitles","{{LANG}}","{{LANG}}");TT.forEach(c=>tr.addCue(new VTTCue(c[0],c[1],c[2])));tr.mode="disabled"}catch(e){}
+</script>
+</body></html>
