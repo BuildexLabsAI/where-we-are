@@ -1,17 +1,41 @@
-# repo-name
+# where-we-are
 
-One sentence: what this repository is.
+An agent skill that makes a narrated status video of a project: what is done, what is missing and what comes next.
 
 ## Commands
 
-- Install: `command`
-- Run: `command`
-- Test: `command`
-- Sanity check: `a fast command that proves the repository works`
+- Install: ffmpeg and one headless browser, `node src/where-are-we-now/vendor/playwright-core/cli.js install --only-shell chromium`
+- Run: `node src/where-are-we-now/scripts/run.mjs` (prints its commands)
+- Test: `node --test tests/quick.test.mjs tests/full.test.mjs` (minutes: it makes a whole video)
+- Fast tests: `node --test tests/quick.test.mjs` (about a minute)
+- Sanity check: `node src/where-are-we-now/scripts/run.mjs doctor` (seconds)
+- The repository's own pictures: `node scripts/make-pictures.mjs`
 
 ## Project conventions
 
-Rules that apply only to this repository. Delete this section if there are none.
+- The skill is `src/where-are-we-now/`. It must work alone when only that folder is copied or linked. The top-level
+  `scripts/` and `tests/` are for maintaining it.
+- **No dependency to install from a package registry.** `vendor/playwright-core` is the published package, unchanged:
+  replace the whole folder, never edit it, write the version in `docs/third-party-notices.md`, and check the two lines of
+  `.gitleaksignore` again.
+- **One picture is one moment.** Everything in `kit.js` and in a scene is drawn from the time `t` alone: no timers, no
+  random numbers, no CSS animation. The video is drawn by several browsers at once, and each starts in the middle.
+- **The example is an invented project.** Bread Club, its numbers, its screens and its people do not exist. Never put a
+  real project, person or customer in the example, the tests or the pictures.
+- **Personal choices stay out of the repository.** The voice, the language and the place of the page belong to the
+  user's own `~/.config/where-are-we-now/setup.md`. The key of the voice service comes only from the environment.
+- `check` is the judge of a finished video. A new way to fail gets a rule there and a planted fault in `tests/`.
+- The tests never call the voice service: `tests/helper.mjs` makes a stand-in voice made of noise.
+- The repository's text names no agent tool: write "agent skill" or "coding agent".
+
+## Traps
+
+- A change to `kit.js`, `index.html` or a colour changes the pictures: run `node scripts/make-pictures.mjs gallery` and
+  look at the result.
+- The screens in `example/img/` are photographed from `scripts/example-screens/` with the `shot` command. Change the
+  source, then photograph again.
+- `example/evidence.md` counts lines of `example/records/`. A change in one needs a change in the other: a test compares
+  them.
 
 <!-- buildexlabs-standard:start (copy of src/agents-block.md in BuildexLabsAI/.github; edit it there, not here) -->
 ## BuildexLabsAI repository standard

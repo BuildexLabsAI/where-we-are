@@ -1,0 +1,26 @@
+@font-face{font-family:Archivo;src:url(/src/where-are-we-now/assets/video/fonts/archivo-latin.woff2);font-weight:100 900}
+@font-face{font-family:"Big Shoulders";src:url(/src/where-are-we-now/assets/video/fonts/big-shoulders-display-latin.woff2);font-weight:100 900}
+*{box-sizing:border-box;margin:0}
+body{background:#F3ECDF;color:#1E1B2E;font:500 17px/1.45 Archivo,sans-serif}
+header{display:flex;align-items:center;gap:32px;padding:22px 40px;background:#1E1B2E;color:#FFFBF3}
+header b{font:800 32px/1 "Big Shoulders";text-transform:uppercase;letter-spacing:.3px;margin-right:auto}
+main{padding:36px 40px}
+h1{font:800 56px/1 "Big Shoulders";text-transform:uppercase;margin-bottom:10px}
+p.lead{font-size:20px;color:#5B566B;margin-bottom:26px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.card{background:#FFFBF3;border:1px solid #DDD3C2;border-radius:16px;overflow:hidden}
+.card div.t{padding:16px 18px 18px}
+.card h2{font-size:20px;line-height:1.2}
+.card span{color:#5B566B}
+.card span.b{color:#FFFBF3}
+.pic{aspect-ratio:1;background-image:url(breads.jpg);background-size:200% 200%}
+.b{display:inline-block;margin-top:12px;background:#3D3FA8;color:#FFFBF3;border-radius:99px;padding:10px 20px;font-weight:650}
+.card span.off{background:#E8DFCF;color:#1E1B2E}
+table{width:100%;border-collapse:collapse;background:#FFFBF3;border-radius:16px;overflow:hidden}
+th,td{text-align:left;padding:15px 20px;border-bottom:1px solid #E8DFCF;font-variant-numeric:tabular-nums}
+th{font-size:15px;color:#5B566B;font-weight:600}
+td{font-size:19px}
+td.n{font-weight:750}
+.chip{border-radius:99px;padding:5px 14px;font-size:15px;font-weight:650;background:#2E7D5B;color:#FFFBF3}
+.chip.w{background:#E5A93C;color:#1E1B2E}
+@media(max-width:600px){header{padding:18px 20px}header span{display:none}main{padding:24px 20px}h1{font-size:46px}.grid{grid-template-columns:1fr 1fr;gap:12px}.card div.t{padding:12px}.card h2{font-size:17px}.b{padding:8px 14px}}

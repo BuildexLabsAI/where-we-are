@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: status-video-of-bread-club
+expected_outcome: |
+  A finished narrated status video of the invented project Bread Club with its page, made only by following the skill.
+  The skill's own check ends with CHECK-PASSED.
