@@ -16,7 +16,8 @@ An agent skill that makes a narrated status video of a project: what is done, wh
 - The skill is `src/where-are-we-now/`. It must work alone when only that folder is copied or linked. The top-level
   `scripts/` and `tests/` are for maintaining it.
 - **No dependency to install from a package registry.** `vendor/playwright-core` is the published package, unchanged:
-  replace the whole folder, never edit it, and write the version in `docs/third-party-notices.md`.
+  replace the whole folder, never edit it, write the version in `docs/third-party-notices.md`, and check the two lines of
+  `.gitleaksignore` again.
 - **One picture is one moment.** Everything in `kit.js` and in a scene is drawn from the time `t` alone: no timers, no
   random numbers, no CSS animation. The video is drawn by several browsers at once, and each starts in the middle.
 - **The example is an invented project.** Bread Club, its numbers, its screens and its people do not exist. Never put a

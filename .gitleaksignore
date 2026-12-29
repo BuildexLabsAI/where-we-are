@@ -1,0 +1,4 @@
+# Two false alarms in the unchanged playwright-core package: the sample value of the WebSocket standard (RFC 6455)
+# in a comment, and a class name. Format: file:rule:line. Check them again when the package is replaced.
+src/where-are-we-now/vendor/playwright-core/lib/coreBundle.js:generic-api-key:41033
+src/where-are-we-now/vendor/playwright-core/lib/vite/traceViewer/assets/xtermModule-Cv6bi7od.js:generic-api-key:5
